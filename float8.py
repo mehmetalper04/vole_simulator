@@ -33,3 +33,15 @@ def from_scaled(value):
         return 0
     mantissa = magnitude >> (length - 4)
     return (sign << 7) | ((exponent + BIAS) << 4) | mantissa
+
+
+def add(a, b):
+    return from_scaled(to_scaled(a) + to_scaled(b))
+
+
+def to_text(byte):
+    sign, exponent, mantissa = decode(byte)
+    if mantissa == 0:
+        return "0.0"
+    value = mantissa / 16 * (2.0 ** exponent)
+    return repr(-value if sign else value)
