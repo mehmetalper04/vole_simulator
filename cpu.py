@@ -57,6 +57,10 @@ def disassemble(ir):
         return "JUMP %02X if R%X == R0" % (xy, r)
     if op == 0xC:
         return "HALT"
+    if op == 0xD:
+        return "LOAD R%X <- [R%X]" % (r, t)
+    if op == 0xE:
+        return "STORE [R%X] <- R%X" % (t, r)
     if op == 0xF:
         if t in OUTPUT_MODES:
             return "OUT R%X as %s" % (r, OUTPUT_MODES[t])
@@ -155,6 +159,12 @@ class CPU:
             return "no jump"
         if op == 0xC:
             return self.stop("HALT", address)
+        if op == 0xD:
+            return self.set_register(r, self.memory.read(regs[t]))
+        if op == 0xE:
+            target = regs[t]
+            self.memory.write(target, regs[r])
+            return "[%02X]=%02X" % (target, regs[r])
         if op == 0xF and t in OUTPUT_MODES:
             text = format_output(regs[r], t)
             self.outputs.append(text)
