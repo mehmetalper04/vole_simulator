@@ -1,8 +1,28 @@
+import float8
+
 STEP_LIMIT = 1000
+
+OUTPUT_MODES = {0: "hex", 1: "signed", 2: "char", 3: "float"}
 
 
 def signed(value):
     return value - 256 if value >= 128 else value
+
+
+def char_text(value):
+    if 32 <= value < 127:
+        return chr(value)
+    return "\\x%02X" % value
+
+
+def format_output(value, mode):
+    if mode == 0:
+        return "%02X" % value
+    if mode == 1:
+        return str(signed(value))
+    if mode == 2:
+        return char_text(value)
+    return float8.to_text(value)
 
 
 def disassemble(ir):
@@ -21,6 +41,8 @@ def disassemble(ir):
         return "MOVE R%X <- R%X" % (t, s)
     if op == 0x5:
         return "ADD R%X <- R%X + R%X" % (r, s, t)
+    if op == 0x6:
+        return "FADD R%X <- R%X + R%X" % (r, s, t)
     if op == 0x7:
         return "OR R%X <- R%X | R%X" % (r, s, t)
     if op == 0x8:
@@ -35,6 +57,10 @@ def disassemble(ir):
         return "JUMP %02X if R%X == R0" % (xy, r)
     if op == 0xC:
         return "HALT"
+    if op == 0xF:
+        if t in OUTPUT_MODES:
+            return "OUT R%X as %s" % (r, OUTPUT_MODES[t])
+        return "INVALID"
     return "INVALID"
 
 
@@ -104,6 +130,13 @@ class CPU:
             overflow = signed(regs[s]) + signed(regs[t]) != signed(result)
             effect = self.set_register(r, result)
             return effect + " (overflow)" if overflow else effect
+        if op == 0x6:
+            try:
+                result = float8.add(regs[s], regs[t])
+            except float8.FloatOverflow:
+                self.stop("FLOAT OVERFLOW", address)
+                return "FLOAT OVERFLOW"
+            return self.set_register(r, result)
         if op == 0x7:
             return self.set_register(r, regs[s] | regs[t])
         if op == 0x8:
@@ -122,4 +155,8 @@ class CPU:
             return "no jump"
         if op == 0xC:
             return self.stop("HALT", address)
+        if op == 0xF and t in OUTPUT_MODES:
+            text = format_output(regs[r], t)
+            self.outputs.append(text)
+            return "output: " + text
         return self.stop("INVALID INSTRUCTION", address)
