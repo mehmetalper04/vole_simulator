@@ -1,0 +1,10 @@
+; args: --trace
+; D and E opcodes: load and store through an address held in a register
+00: 2140   ; R1 <- 40
+02: D201   ; R2 <- [R1]
+04: 2341   ; R3 <- 41
+06: E203   ; [R3] <- R2
+08: 1441   ; R4 <- [41]
+0A: F400   ; print R4 as hex
+0C: C000
+40: 2A     ; data

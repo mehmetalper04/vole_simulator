@@ -1,0 +1,16 @@
+OUTPUT:
+  2A
+TRACE:
+  STEP PC IR    INSTRUCTION            EFFECT
+     1 00 2140  LOAD R1 <- 40          R1=40
+     2 02 D201  LOAD R2 <- [R1]        R2=2A
+     3 04 2341  LOAD R3 <- 41          R3=41
+     4 06 E203  STORE [R3] <- R2       [41]=2A
+     5 08 1441  LOAD R4 <- [41]        R4=2A
+     6 0A F400  OUT R4 as hex          output: 2A
+     7 0C C000  HALT
+FINAL STATE:
+  HALT at PC=0C after 7 steps
+  R0=00 R1=40 R2=2A R3=41 R4=2A R5=00 R6=00 R7=00
+  R8=00 R9=00 RA=00 RB=00 RC=00 RD=00 RE=00 RF=00
+  Changed memory: [41]=2A
