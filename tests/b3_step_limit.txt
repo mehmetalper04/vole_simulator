@@ -1,0 +1,2 @@
+; an endless loop must stop after 1000 steps
+00: B000   ; jump to 00 forever
