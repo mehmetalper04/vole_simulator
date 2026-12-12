@@ -1,0 +1,12 @@
+; args: --start 10
+; starts at 10, prints characters, and turns the instruction at 1E into HALT
+00: C000   ; never executed
+10: 2241   ; R2 <- 41 ('A')
+12: F202   ; print R2 as character
+14: 2307   ; R3 <- 07 (bell, not printable)
+16: F302   ; print R3 as character
+18: 20C0   ; R0 <- C0
+1A: 301E   ; [1E] <- C0
+1C: F201   ; print R2 as signed decimal
+1E: 2FFF   ; becomes C0FF = HALT
+20: F202   ; never executed
