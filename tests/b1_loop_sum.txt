@@ -1,0 +1,11 @@
+; sum 1 + 2 + 3 + 4 + 5 with a loop
+00: 2005   ; R0 <- 5 (limit)
+02: 2100   ; R1 <- 0 (counter)
+04: 2200   ; R2 <- 0 (sum)
+06: 2301   ; R3 <- 1
+08: 5113   ; R1 <- R1 + R3
+0A: 5221   ; R2 <- R2 + R1
+0C: B110   ; if R1 == R0 jump to 10
+0E: B008   ; jump to 08
+10: F201   ; print R2 as signed decimal
+12: C000
