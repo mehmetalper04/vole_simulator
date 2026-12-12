@@ -1,0 +1,25 @@
+OUTPUT:
+  -128
+  -2
+TRACE:
+  STEP PC IR    INSTRUCTION            EFFECT
+     1 00 207F  LOAD R0 <- 7F          R0=7F
+     2 02 2101  LOAD R1 <- 01          R1=01
+     3 04 5201  ADD R2 <- R0 + R1      R2=80 (overflow)
+     4 06 F201  OUT R2 as signed       output: -128
+     5 08 23F0  LOAD R3 <- F0          R3=F0
+     6 0A 243C  LOAD R4 <- 3C          R4=3C
+     7 0C 7534  OR R5 <- R3 | R4       R5=FC
+     8 0E 8634  AND R6 <- R3 & R4      R6=30
+     9 10 9734  XOR R7 <- R3 ^ R4      R7=CC
+    10 12 A403  ROT R4 right 3         R4=87
+    11 14 4048  MOVE R8 <- R4          R8=87
+    12 16 29FF  LOAD R9 <- FF          R9=FF
+    13 18 5A99  ADD RA <- R9 + R9      RA=FE
+    14 1A FA01  OUT RA as signed       output: -2
+    15 1C 0000  INVALID
+FINAL STATE:
+  INVALID INSTRUCTION at PC=1C after 15 steps
+  R0=7F R1=01 R2=80 R3=F0 R4=87 R5=FC R6=30 R7=CC
+  R8=87 R9=FF RA=FE RB=00 RC=00 RD=00 RE=00 RF=00
+  Changed memory: none

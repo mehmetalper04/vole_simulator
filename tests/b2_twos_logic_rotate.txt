@@ -1,0 +1,17 @@
+; args: --trace
+; overflow, OR / AND / XOR, rotate, move, then an invalid opcode
+00: 207F   ; R0 <- 7F (127)
+02: 2101   ; R1 <- 01
+04: 5201   ; R2 <- R0 + R1 = 80 (overflow)
+06: F201   ; print R2 as signed decimal
+08: 23F0   ; R3 <- F0
+0A: 243C   ; R4 <- 3C
+0C: 7534   ; R5 <- R3 OR R4
+0E: 8634   ; R6 <- R3 AND R4
+10: 9734   ; R7 <- R3 XOR R4
+12: A403   ; rotate R4 right 3
+14: 4048   ; R8 <- R4
+16: 29FF   ; R9 <- FF (-1)
+18: 5A99   ; RA <- R9 + R9 = FE (-2), no overflow
+1A: FA01   ; print RA as signed decimal
+1C: 0000   ; invalid opcode
