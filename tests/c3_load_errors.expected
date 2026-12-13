@@ -1,0 +1,7 @@
+LOAD ERRORS:
+  Line 3: invalid address 'XY: 2005'
+  Line 4: value must have 2 or 4 hex digits in '04: 205'
+  Line 5: value does not fit in memory at FF in 'FF: C000'
+  Line 6: cell 01 is already filled in '01: 33'
+  Line 7: missing value in '06:'
+5 error(s) found. Program not run.

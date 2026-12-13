@@ -1,0 +1,9 @@
+; several kinds of bad lines
+00: 2005
+XY: 2005
+04: 205
+FF: C000
+01: 33
+06:      ; empty value
+
+08: C000
