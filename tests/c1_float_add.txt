@@ -1,0 +1,17 @@
+; args: --trace
+; floating-point addition: truncation, negative numbers, underflow to zero
+00: 216A   ; R1 <- 0 110 1010 = 2.5
+02: 2228   ; R2 <- 0 010 1000 = 0.125
+04: 6312   ; R3 <- 2.5 + 0.125 = 2.5 (truncated)
+06: F303   ; print R3 as float
+08: 24C8   ; R4 <- 1 100 1000 = -0.5
+0A: 2558   ; R5 <- 0 101 1000 = 1.0
+0C: 6645   ; R6 <- -0.5 + 1.0 = 0.5
+0E: F603   ; print R6 as float
+10: 6744   ; R7 <- -0.5 + -0.5 = -1.0
+12: F703   ; print R7 as float
+14: F700   ; print R7 as hex
+16: 2901   ; R9 <- 0 000 0001 = 1/256
+18: 6A99   ; RA <- 1/256 + 1/256, exponent below -4 gives 0
+1A: FA03   ; print RA as float
+1C: C000

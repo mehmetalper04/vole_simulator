@@ -1,0 +1,28 @@
+OUTPUT:
+  2.5
+  0.5
+  -1.0
+  D8
+  0.0
+TRACE:
+  STEP PC IR    INSTRUCTION            EFFECT
+     1 00 216A  LOAD R1 <- 6A          R1=6A
+     2 02 2228  LOAD R2 <- 28          R2=28
+     3 04 6312  FADD R3 <- R1 + R2     R3=6A
+     4 06 F303  OUT R3 as float        output: 2.5
+     5 08 24C8  LOAD R4 <- C8          R4=C8
+     6 0A 2558  LOAD R5 <- 58          R5=58
+     7 0C 6645  FADD R6 <- R4 + R5     R6=48
+     8 0E F603  OUT R6 as float        output: 0.5
+     9 10 6744  FADD R7 <- R4 + R4     R7=D8
+    10 12 F703  OUT R7 as float        output: -1.0
+    11 14 F700  OUT R7 as hex          output: D8
+    12 16 2901  LOAD R9 <- 01          R9=01
+    13 18 6A99  FADD RA <- R9 + R9     RA=00
+    14 1A FA03  OUT RA as float        output: 0.0
+    15 1C C000  HALT
+FINAL STATE:
+  HALT at PC=1C after 15 steps
+  R0=00 R1=6A R2=28 R3=6A R4=C8 R5=58 R6=48 R7=D8
+  R8=00 R9=01 RA=00 RB=00 RC=00 RD=00 RE=00 RF=00
+  Changed memory: none
