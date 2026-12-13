@@ -1,0 +1,5 @@
+; 7.5 + 7.5 = 15 needs exponent 4, so the machine stops
+00: 217F   ; R1 <- 0 111 1111 = 7.5
+02: 6211   ; R2 <- R1 + R1 -> FLOAT OVERFLOW
+04: F201   ; never executed
+06: C000
